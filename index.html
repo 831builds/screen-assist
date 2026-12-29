@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Screen Assist: ask AI about your screen</title>
+<meta name="description" content="Draw a box around anything on your Windows screen and ask AI about it, or copy its text. Free app, uses your own OpenRouter key.">
+<meta name="theme-color" content="#4446d6">
+<meta property="og:title" content="Screen Assist">
+<meta property="og:description" content="Draw a box around anything on your screen and ask AI about it. Free for Windows.">
+<meta property="og:image" content="https://831builds.github.io/screen-assist/img/share.jpg">
+<meta property="og:url" content="https://831builds.github.io/screen-assist/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band top">
+  <nav><a href="https://831builds.github.io/">831Builds</a><a href="#how">How it works</a><a href="#cost">Cost</a><a href="#install">Install</a><a href="#safe">Is it safe?</a></nav>
+  <div class="hero">
+    <div class="intro">
+      <h1>Screen Assist</h1>
+      <p>Draw a box around anything on your screen and ask AI about it. The answer shows up beside what you're doing.</p>
+      <a class="get" href="https://github.com/831builds/screen-assist/releases/download/v1.0.0/ScreenAssist-windows.zip">Download for Windows</a>
+      <p class="small">Free app. Version 1.0.0, 173 MB zip.<br>For 64-bit Windows 11, or Windows 10 version 2004 and newer. You'll need your own OpenRouter key, which <a href="#cost">costs a little to use</a>.</p>
+    </div>
+    <div class="demo" id="demo">
+      <div class="desk">
+        <button type="button" class="thing err" data-i="0"><b>Printer</b><span>Operation could not be completed (error 0x00000709).</span></button>
+        <button type="button" class="thing food" data-i="1"><b>Sopa de la abuela</b><span>Cocer a fuego lento 20 minutos, sin tapar.</span></button>
+        <button type="button" class="thing bill" data-i="2"><b>Phone bill</b><span>Regulatory recovery fee <i>$3.18</i></span></button>
+      </div>
+      <div class="panel" aria-live="polite">
+        <div class="head"><img src="img/icon.png" width="22" height="22" alt="">Screen Assist</div>
+        <p class="ask" id="ask">What does this error mean?</p>
+        <p class="answer" id="answer">Windows couldn't set or connect to that printer. Turn the printer off and on. If that doesn't fix it, remove it in Settings, Printers &amp; scanners, then add it again.</p>
+      </div>
+      <p class="try">Click something on the left to try it. These are sample answers.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="how">
+  <h2>Three ways to ask</h2>
+  <div class="how">
+    <ol>
+      <li><kbd>Ctrl + Shift + S</kbd><h3>Box part of the screen</h3><p>The screen freezes so you can draw a box. Then choose Ask AI, or Copy Text to grab words you can't normally select.</p></li>
+      <li><kbd>Ctrl + Shift + Space</kbd><h3>Ask about the whole screen</h3><p>It takes the picture before the panel opens, so menus and pop-up tips are still in it.</p></li>
+      <li><kbd>Ctrl + Shift + O</kbd><h3>Just type</h3><p>Opens the panel without taking a picture.</p></li>
+    </ol>
+    <figure><img src="img/app.jpg" width="800" height="1240" loading="lazy" alt="The Screen Assist panel: a question with a picture attached, and an answer below"><figcaption>The real panel, with a sample question.</figcaption></figure>
+  </div>
+  <p class="note">The panel sits on the right edge of your screen and nudges your window over, so it doesn't cover what you're reading. When you close the panel, your window goes back.</p>
+</section>
+
+<section class="band dark" id="cost">
+  <h2>The app is free. The AI isn't.</h2>
+  <div class="cols">
+    <div><p>The answers come from <a href="https://openrouter.ai/">OpenRouter</a>, a service that lets you use many AI models from one account. You pay them for what you use. 831Builds gets none of it.</p>
+    <p>Each picture and each follow-up question adds to the cost, and a long chat costs more because the earlier messages are sent again. Clear the chat to start fresh. The cost shows under each answer when OpenRouter reports it.</p></div>
+    <div><ul>
+      <li><b>Pick your model.</b> The list runs from low-cost ones to Claude Opus, and you can type in any other OpenRouter model.</li>
+      <li><b>Set a limit.</b> When you make a key, OpenRouter lets you cap how much it can spend. Do that.</li>
+      <li><b>Copy Text is free.</b> It runs on your PC and never touches the AI.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="band" id="install">
+  <h2>Set it up</h2>
+  <ol class="steps">
+    <li><b>Download the zip</b>, then right-click it and choose Extract All.</li>
+    <li><b>Open the folder</b> and double-click Screen Assist. Keep its files together. The first start can be slow while Windows checks the app.</li>
+    <li><b>Windows may warn you</b> that it doesn't recognize the app. That's because it isn't signed with a paid certificate. If you downloaded it from this page, choose More info, then Run anyway. If you're not sure, don't run it.</li>
+    <li><b>Add your key.</b> Make one at <a href="https://openrouter.ai/keys">openrouter.ai/keys</a> and paste it into the box at the top of the panel.</li>
+  </ol>
+  <details>
+    <summary>Check that your download is genuine</summary>
+    <p>Open PowerShell in your Downloads folder and run this. It prints a long code, like a fingerprint for the file.</p>
+    <pre>Get-FileHash .\ScreenAssist-windows.zip</pre>
+    <p>It should match this one. Capital or small letters don't matter.</p>
+    <pre>42c1022a37e9b1e3117a3691896cb6c67cad58faa4115e328a7ea848aff5c5c6</pre>
+  </details>
+</section>
+
+<section class="band pale" id="safe">
+  <h2>Know what leaves your PC</h2>
+  <div class="cols">
+    <div><h3>When you press Send</h3><ul>
+      <li>Your question, any attached pictures and the rest of that chat go to OpenRouter and the company behind the model you picked. Their privacy rules apply.</li>
+      <li><b>Include Screen starts out on.</b> While it's on, Send adds a picture of your whole main screen. Turn it off for typed questions.</li>
+      <li>Close or cover anything private first, such as passwords, bank pages and other people's messages.</li>
+      <li>AI can be wrong. Check anything important.</li>
+    </ul></div>
+    <div><h3>What stays put</h3><ul>
+      <li>No ads and no tracking. The app only contacts OpenRouter, and only when you send something.</li>
+      <li>Windows encrypts your key, so only your account on your PC can use it.</li>
+      <li>Your chat and its pictures are saved on your PC, unencrypted, until you press Clear Chat.</li>
+      <li>It doesn't ask for administrator rights or start with Windows.</li>
+      <li>To remove it, clear the chat, quit the app, then delete its folder and %LOCALAPPDATA%\ScreenAssist.</li>
+    </ul></div>
+  </div>
+  <p class="note">The panel is hidden from screenshots so it doesn't end up in its own pictures. That also hides it from screen recordings and screen sharing. Don't use it where outside help isn't allowed, such as tests. So far it's been tested on one Windows 10 PC.</p>
+</section>
+</main>
+
+<footer class="band dark">
+  <a class="get" href="https://github.com/831builds/screen-assist/releases/download/v1.0.0/ScreenAssist-windows.zip">Download for Windows</a>
+  <p><a href="https://831builds.github.io/">More games and apps by 831Builds</a><br><a href="https://github.com/831builds/screen-assist/issues">Report a problem</a></p>
+  <p class="small">Not made by or connected with OpenRouter or any AI company. Built with <a href="https://www.qt.io/">Qt</a> and PySide6 under the LGPL version 3. All licenses are in the download.</p>
+</footer>
+<script src="demo.js"></script>
+</body>
+</html>
